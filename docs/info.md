@@ -1,20 +1,28 @@
-<!---
+# 4-bit Educational CPU
 
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
+## Overview
+A custom 4-bit educational CPU implemented in Verilog.
 
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
+## Architecture
+- 4-bit program counter
+- Four 4-bit general-purpose registers
+- 12-bit instruction format
+- Integrated 4-bit ALU
+- Zero flag
+- Load immediate, arithmetic, conditional jump, output and halt instructions
 
-## How it works
+## Tiny Tapeout Interface
 
-Explain how your project works
+| Signal | Description |
+|---|---|
+| clk | Clock |
+| rst_n | Active-low reset |
+| uo_out[3:0] | CPU output |
+| uo_out[4] | Halt status |
+| uio_out | Unused |
+| uio_oe | Unused |
 
-## How to test
+## Expected Test Result
+The demonstration program should halt with output 12.
 
-Explain how to use your project
-
-## External hardware
-
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+Expected uo_out = 28.
