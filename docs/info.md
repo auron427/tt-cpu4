@@ -1,28 +1,16 @@
-# 4-bit Educational CPU
+## How it works
 
-## Overview
-A custom 4-bit educational CPU implemented in Verilog.
+A 4-bit CPU with a 4-bit program counter, four 4-bit registers, 12-bit
+instructions, an integrated ALU and a zero flag. It supports load immediate,
+arithmetic, conditional jump, output and halt.
 
-## Architecture
-- 4-bit program counter
-- Four 4-bit general-purpose registers
-- 12-bit instruction format
-- Integrated 4-bit ALU
-- Zero flag
-- Load immediate, arithmetic, conditional jump, output and halt instructions
+uo[3:0] shows the CPU output and uo[4] shows the halt status.
 
-## Tiny Tapeout Interface
+## How to test
 
-| Signal | Description |
-|---|---|
-| clk | Clock |
-| rst_n | Active-low reset |
-| uo_out[3:0] | CPU output |
-| uo_out[4] | Halt status |
-| uio_out | Unused |
-| uio_oe | Unused |
+Apply a clock, hold rst_n low, then release it. The built-in demo program
+should halt with output 12, so uo_out reads 28.
 
-## Expected Test Result
-The demonstration program should halt with output 12.
+## External hardware
 
-Expected uo_out = 28.
+None
